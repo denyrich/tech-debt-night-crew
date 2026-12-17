@@ -1,0 +1,7 @@
+{"ts":"2026-12-17T15:20:19.903Z","agent":"crew","event":"shift-started","cycles":0,"done":0,"dryRun":false,"targetDir":"/home/hatch/workspace/night-shift-hackathon/night-crew/sample-service"}
+{"ts":"2026-12-17T15:20:19.955Z","agent":"scout","event":"plan","cycle":1,"runId":"run_b280c4f0-79e9-4f05-b9b0-7049b74f8939"}
+{"ts":"2026-12-17T15:20:19.957Z","agent":"scout","event":"issues","cycle":1,"source":"local","found":5,"pending":5}
+{"ts":"2026-12-17T15:20:19.960Z","agent":"fixer","event":"plan","cycle":1,"runId":"run_a80a6da2-c461-4172-8049-005df36751e7","issueKey":"local:src/pricing.js:6:eqeqeq"}
+{"ts":"2026-12-17T15:21:00.379Z","agent":"fixer","event":"fix","cycle":1,"issueKey":"local:src/pricing.js:6:eqeqeq","status":"fixed-awaiting-review"}
+{"ts":"2026-12-17T15:21:00.384Z","agent":"gatekeeper","event":"report","cycle":1,"runId":"run_26f53cc7-a82b-4251-9ef2-2a8d1b0f9d45","gate":"not-configured","done":1}
+{"ts":"2026-12-17T15:21:00.384Z","agent":"crew","event":"shift-finished","cycles":1,"done":1}

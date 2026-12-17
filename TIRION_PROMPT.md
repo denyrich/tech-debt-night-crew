@@ -1,0 +1,18 @@
+Build this Node.js project now, in this folder. Plain JavaScript ESM (Node >=22), no TypeScript build step.
+
+Project: "Tech Debt Night Crew" for the WeMakeDevs Night Shift hackathon. A small team of Omega agents cleans tech debt overnight: Scout reads SonarQube Cloud issues and ranks safe fixes, Fixer hands one issue at a time to the Tirion CLI (`tirion --prompt`), Gatekeeper verifies the SonarQube quality gate and writes a morning report. Nothing merges automatically.
+
+Install dependencies: @future-agi/omega-core @future-agi/omega-sdk @future-agi/omega-memory (never anything from the @omega scope). Actually import and use Omega in the code (runtime/agent/workflow/memory APIs as the installed packages expose them); if an API is unclear, inspect node_modules type definitions. Also keep a deterministic local orchestration path so the crew runs with the echo/no-key model and in tests without any API key.
+
+Required behavior:
+1. `npm start` runs the night shift loop: cycles every INTERVAL_MINUTES (env, default 15) for DURATION_HOURS (env, default 6), then writes runs/morning-report.md and exits 0. `--once` runs a single cycle. `--dry-run` never calls Tirion and never modifies target code.
+2. Scout: fetch open issues from SonarQube Cloud API `https://sonarcloud.io/api/issues/search?componentKeys=<SONAR_PROJECT_KEY>&resolved=false` (optional SONAR_TOKEN bearer). If SONAR_PROJECT_KEY is unset or the API fails, fall back to a local scan of TARGET_DIR (default ./sample-service) for safe tech-debt patterns (== instead of ===, var declarations, console.log, TODO comments, unused simple variables if easy). Rank by severity then effort; dedupe by issue key.
+3. Fixer: pick the top-ranked issue not already done. In dry-run, record the exact `tirion --prompt` command it would run. Otherwise spawn `tirion --prompt <fix instruction>` with a timeout, capture stdout/stderr tail and git diff stat, run `npm test` in target if present, and record pass/fail. Never commit, never merge, never push.
+4. Gatekeeper: fetch quality gate from `https://sonarcloud.io/api/qualitygates/project_status?projectKey=<key>` when configured, else report "not configured". Write/update runs/morning-report.md every cycle: honest summary, cycles, issues found/fixed/skipped/failed, gate status, what needs human attention.
+5. Crash safety / pull-the-plug: checkpoint state to runs/state.json atomically (write temp + rename) after every step, including done issue keys, cycle count, startedAt, log of events. On restart, resume from checkpoint and never repeat a finished fix. Append timestamped JSON lines to runs/night-shift.log every step.
+6. sample-service/: a tiny target codebase with a few deliberate safe tech-debt issues and its own passing node:test tests, excluded from the main test run if needed.
+7. Tests: node:test unit tests for ranking/dedupe, checkpoint save/load/resume (done issues skipped), local scanner patterns, and morning report generation. `npm test` must pass offline.
+8. README.md: what it does, architecture (Scout/Fixer/Gatekeeper on Omega, fixes via Tirion, SonarQube gate), setup, env vars, how to run 6h, pull-the-plug test, demo script. .env.example with SONAR_PROJECT_KEY, SONAR_TOKEN, TARGET_DIR, INTERVAL_MINUTES, DURATION_HOURS. sonar-project.properties. .gitignore (node_modules, .env, runs/state.json but keep runs/.gitkeep).
+9. Clean code that passes SonarQube: no console.log in src (use a logger writing to file/stdout via process.stdout.write), no ==, no var, handle all errors, no unused vars, small functions.
+
+Plan briefly, then build everything, run npm install and npm test, and fix until tests pass. Do not commit. Do not use any paid API. Keep total code compact but real and working.
