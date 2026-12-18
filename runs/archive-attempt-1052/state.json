@@ -1,0 +1,19 @@
+{
+  "startedAt": "2026-12-18T03:52:40.113Z",
+  "cycles": 1,
+  "doneIssueKeys": [
+    "local:src/inventory.js:6:eqeqeq"
+  ],
+  "fixes": [
+    {
+      "issueKey": "local:src/inventory.js:6:eqeqeq",
+      "status": "failed",
+      "command": "tirion --prompt \"Fix exactly one tech-debt issue in /home/hatch/workspace/night-shift-hackathon/night-crew/sample-service: Use === instead of == (eqeqeq) at src/inventory.js:6. Make the smallest safe change, keep behavior identical, run the target tests if present. Do not commit, do not push, do not merge. Reply with a one-line summary.\"",
+      "exitCode": 1,
+      "outputTail": "",
+      "diffStat": "runs/morning-report.md | 19 -------------------\n 1 file changed, 19 deletions(-)",
+      "at": "2026-12-18T03:52:41.305Z"
+    }
+  ],
+  "events": []
+}

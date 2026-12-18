@@ -73,7 +73,10 @@ async function main() {
     dryRun,
     targetDir,
   });
-  const deadline = Date.now() + durationMs;
+  // Deadline is anchored to the original shift start, not process start,
+  // so a pull-the-plug resume does not extend the shift by a full duration.
+  const startedMs = Date.parse(state.startedAt);
+  const deadline = (Number.isFinite(startedMs) ? startedMs : Date.now()) + durationMs;
   do {
     await cycle(crew, state);
     if (once || Date.now() + intervalMs > deadline) {

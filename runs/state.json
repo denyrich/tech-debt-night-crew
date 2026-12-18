@@ -1,0 +1,119 @@
+{
+  "startedAt": "2026-12-18T03:53:28.549Z",
+  "cycles": 26,
+  "doneIssueKeys": [
+    "local:src/inventory.js:6:eqeqeq",
+    "local:src/inventory.js:11:eqeqeq",
+    "local:src/inventory.js:23:eqeqeq",
+    "local:src/pricing.js:14:eqeqeq",
+    "local:src/inventory.js:3:no-var",
+    "local:src/inventory.js:17:no-var",
+    "local:src/pricing.js:3:no-var",
+    "local:src/inventory.js:10:no-console",
+    "local:src/pricing.js:7:no-console",
+    "local:src/inventory.js:15:todo",
+    "local:src/pricing.js:9:todo"
+  ],
+  "fixes": [
+    {
+      "issueKey": "local:src/inventory.js:6:eqeqeq",
+      "status": "failed",
+      "command": "tirion --prompt \"Fix exactly one tech-debt issue in /home/hatch/workspace/night-shift-hackathon/night-crew/sample-service: Use === instead of == (eqeqeq) at src/inventory.js:6. Make the smallest safe change, keep behavior identical, run the target tests if present. Do not commit, do not push, do not merge. Reply with a one-line summary.\"",
+      "exitCode": 75,
+      "outputTail": "",
+      "diffStat": "runs/morning-report.md | 19 -------------------\n 1 file changed, 19 deletions(-)",
+      "at": "2026-12-18T03:54:47.256Z"
+    },
+    {
+      "issueKey": "local:src/inventory.js:11:eqeqeq",
+      "status": "failed",
+      "command": "tirion --prompt \"Fix exactly one tech-debt issue in /home/hatch/workspace/night-shift-hackathon/night-crew/sample-service: Use === instead of == (eqeqeq) at src/inventory.js:11. Make the smallest safe change, keep behavior identical, run the target tests if present. Do not commit, do not push, do not merge. Reply with a one-line summary.\"",
+      "exitCode": 75,
+      "outputTail": "",
+      "diffStat": "runs/morning-report.md | 13 +++++++------\n 1 file changed, 7 insertions(+), 6 deletions(-)",
+      "at": "2026-12-18T04:11:08.568Z"
+    },
+    {
+      "issueKey": "local:src/inventory.js:23:eqeqeq",
+      "status": "failed",
+      "command": "tirion --prompt \"Fix exactly one tech-debt issue in /home/hatch/workspace/night-shift-hackathon/night-crew/sample-service: Use === instead of == (eqeqeq) at src/inventory.js:23. Make the smallest safe change, keep behavior identical, run the target tests if present. Do not commit, do not push, do not merge. Reply with a one-line summary.\"",
+      "exitCode": 75,
+      "outputTail": "",
+      "diffStat": "runs/morning-report.md | 16 +++++++++-------\n 1 file changed, 9 insertions(+), 7 deletions(-)",
+      "at": "2026-12-18T04:27:33.669Z"
+    },
+    {
+      "issueKey": "local:src/pricing.js:14:eqeqeq",
+      "status": "failed",
+      "command": "tirion --prompt \"Fix exactly one tech-debt issue in /home/hatch/workspace/night-shift-hackathon/night-crew/sample-service: Use === instead of == (eqeqeq) at src/pricing.js:14. Make the smallest safe change, keep behavior identical, run the target tests if present. Do not commit, do not push, do not merge. Reply with a one-line summary.\"",
+      "exitCode": 75,
+      "outputTail": "",
+      "diffStat": "runs/morning-report.md | 17 ++++++++++-------\n 1 file changed, 10 insertions(+), 7 deletions(-)",
+      "at": "2026-12-18T04:43:58.324Z"
+    },
+    {
+      "issueKey": "local:src/inventory.js:3:no-var",
+      "status": "failed",
+      "command": "tirion --prompt \"Fix exactly one tech-debt issue in /home/hatch/workspace/night-shift-hackathon/night-crew/sample-service: Use let/const instead of var (no-var) at src/inventory.js:3. Make the smallest safe change, keep behavior identical, run the target tests if present. Do not commit, do not push, do not merge. Reply with a one-line summary.\"",
+      "exitCode": 75,
+      "outputTail": "",
+      "diffStat": "runs/morning-report.md | 18 +++++++++++-------\n 1 file changed, 11 insertions(+), 7 deletions(-)",
+      "at": "2026-12-18T05:00:20.505Z"
+    },
+    {
+      "issueKey": "local:src/inventory.js:17:no-var",
+      "status": "failed",
+      "command": "tirion --prompt \"Fix exactly one tech-debt issue in /home/hatch/workspace/night-shift-hackathon/night-crew/sample-service: Use let/const instead of var (no-var) at src/inventory.js:17. Make the smallest safe change, keep behavior identical, run the target tests if present. Do not commit, do not push, do not merge. Reply with a one-line summary.\"",
+      "exitCode": 75,
+      "outputTail": "",
+      "diffStat": "runs/morning-report.md | 19 ++++++++++++-------\n 1 file changed, 12 insertions(+), 7 deletions(-)",
+      "at": "2026-12-18T05:16:44.491Z"
+    },
+    {
+      "issueKey": "local:src/pricing.js:3:no-var",
+      "status": "failed",
+      "command": "tirion --prompt \"Fix exactly one tech-debt issue in /home/hatch/workspace/night-shift-hackathon/night-crew/sample-service: Use let/const instead of var (no-var) at src/pricing.js:3. Make the smallest safe change, keep behavior identical, run the target tests if present. Do not commit, do not push, do not merge. Reply with a one-line summary.\"",
+      "exitCode": 1,
+      "outputTail": "",
+      "diffStat": "runs/morning-report.md | 20 +++++++++++++-------\n 1 file changed, 13 insertions(+), 7 deletions(-)",
+      "at": "2026-12-18T05:33:55.761Z"
+    },
+    {
+      "issueKey": "local:src/inventory.js:10:no-console",
+      "status": "failed",
+      "command": "tirion --prompt \"Fix exactly one tech-debt issue in /home/hatch/workspace/night-shift-hackathon/night-crew/sample-service: Remove console.log (no-console) at src/inventory.js:10. Make the smallest safe change, keep behavior identical, run the target tests if present. Do not commit, do not push, do not merge. Reply with a one-line summary.\"",
+      "exitCode": 1,
+      "outputTail": "",
+      "diffStat": "runs/morning-report.md | 17 ++++++++++++-----\n 1 file changed, 12 insertions(+), 5 deletions(-)",
+      "at": "2026-12-18T05:48:57.960Z"
+    },
+    {
+      "issueKey": "local:src/pricing.js:7:no-console",
+      "status": "failed",
+      "command": "tirion --prompt \"Fix exactly one tech-debt issue in /home/hatch/workspace/night-shift-hackathon/night-crew/sample-service: Remove console.log (no-console) at src/pricing.js:7. Make the smallest safe change, keep behavior identical, run the target tests if present. Do not commit, do not push, do not merge. Reply with a one-line summary.\"",
+      "exitCode": 1,
+      "outputTail": "",
+      "diffStat": "runs/morning-report.md | 22 +++++++++++++++-------\n 1 file changed, 15 insertions(+), 7 deletions(-)",
+      "at": "2026-12-18T06:03:59.748Z"
+    },
+    {
+      "issueKey": "local:src/inventory.js:15:todo",
+      "status": "failed",
+      "command": "tirion --prompt \"Fix exactly one tech-debt issue in /home/hatch/workspace/night-shift-hackathon/night-crew/sample-service: Resolve TODO comment (todo) at src/inventory.js:15. Make the smallest safe change, keep behavior identical, run the target tests if present. Do not commit, do not push, do not merge. Reply with a one-line summary.\"",
+      "exitCode": 1,
+      "outputTail": "",
+      "diffStat": "runs/morning-report.md | 23 ++++++++++++++++-------\n 1 file changed, 16 insertions(+), 7 deletions(-)",
+      "at": "2026-12-18T06:19:01.787Z"
+    },
+    {
+      "issueKey": "local:src/pricing.js:9:todo",
+      "status": "failed",
+      "command": "tirion --prompt \"Fix exactly one tech-debt issue in /home/hatch/workspace/night-shift-hackathon/night-crew/sample-service: Resolve TODO comment (todo) at src/pricing.js:9. Make the smallest safe change, keep behavior identical, run the target tests if present. Do not commit, do not push, do not merge. Reply with a one-line summary.\"",
+      "exitCode": 1,
+      "outputTail": "",
+      "diffStat": "runs/morning-report.md | 24 +++++++++++++++++-------\n 1 file changed, 17 insertions(+), 7 deletions(-)",
+      "at": "2026-12-18T06:34:03.381Z"
+    }
+  ],
+  "events": []
+}
